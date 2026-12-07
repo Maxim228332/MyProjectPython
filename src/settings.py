@@ -1,0 +1,363 @@
+"""Глобальные настройки игры: размеры, цвета, баланс."""
+from pathlib import Path
+
+# --- Пути ---
+BASE_DIR = Path(__file__).resolve().parent.parent
+ASSETS_DIR = BASE_DIR / "assets"
+SOUNDS_DIR = ASSETS_DIR / "sounds"
+MUSIC_FILE = SOUNDS_DIR / "music.wav"
+DATA_DIR = BASE_DIR / "data"
+SETTINGS_FILE = DATA_DIR / "settings.json"
+HIGHSCORE_FILE = DATA_DIR / "highscore.json"
+
+# --- Окно ---
+TITLE = "Dota-like: Версия 9 (модели)"
+WINDOW_WIDTH = 1280
+WINDOW_HEIGHT = 720
+WINDOW_CENTER = (WINDOW_WIDTH // 2, WINDOW_HEIGHT // 2)
+FPS = 60
+MAX_DT = 0.05  # ограничение шага времени, чтобы объекты не "телепортировались"
+
+# --- Шрифты ---
+FONT_SIZE_HUD = 26
+FONT_SIZE_NORMAL = 36
+FONT_SIZE_BIG = 72
+
+# --- Команды ---
+TEAM_RADIANT = "radiant"
+TEAM_DIRE = "dire"
+TEAM_NEUTRAL = "neutral"
+ENEMY_TEAM = {TEAM_RADIANT: TEAM_DIRE, TEAM_DIRE: TEAM_RADIANT}
+TEAM_DIRECTION = {TEAM_RADIANT: 1, TEAM_DIRE: -1}  # куда смотрит команда по оси X
+TEAM_COLOR = {TEAM_RADIANT: (70, 150, 235), TEAM_DIRE: (225, 80, 80)}
+TEAM_LIGHT_COLOR = {TEAM_RADIANT: (190, 225, 255), TEAM_DIRE: (255, 195, 190)}
+TEAM_NAME = {TEAM_RADIANT: "Свет", TEAM_DIRE: "Тьма"}
+
+# --- Мир ---
+WORLD_WIDTH = 4000
+WORLD_HEIGHT = 1200
+LANE_Y = 600
+LANE_HALF_WIDTH = 190
+RIVER_X = 2000
+RIVER_WIDTH = 150
+BASE_ZONE_RADIUS = 260
+ANCIENT_POS = {TEAM_RADIANT: (260, 600), TEAM_DIRE: (3740, 600)}
+TOWER_XS = {TEAM_RADIANT: (900, 1500), TEAM_DIRE: (3100, 2500)}
+HERO_SPAWN_POS = {TEAM_RADIANT: (430, 600), TEAM_DIRE: (3570, 600)}
+
+# --- Цвета карты и интерфейса ---
+COLOR_BORDER = (10, 14, 12)
+COLOR_TEXT = (230, 232, 240)
+COLOR_ACCENT = (255, 214, 102)
+COLOR_CLICK = (120, 255, 150)
+COLOR_HP = (70, 200, 90)
+COLOR_BAR_BACK = (70, 28, 30)
+COLOR_MANA = (70, 130, 255)
+COLOR_XP = (190, 120, 255)
+COLOR_BG = (22, 27, 36)
+COLOR_OVERLAY = (0, 0, 0, 170)
+COLOR_BUTTON = (44, 54, 74)
+COLOR_BUTTON_HOVER = (74, 96, 140)
+COLOR_ABILITY_BG = (38, 46, 64)
+COLOR_COOLDOWN = (12, 14, 20)
+COLOR_DAMAGE_TEXT = (255, 255, 255)
+COLOR_HERO_DAMAGE_TEXT = (255, 110, 110)
+COLOR_SHIELD = (255, 230, 120)
+
+# --- Бой ---
+ARMOR_FACTOR = 0.06  # множитель урона = 1 / (1 + ARMOR_FACTOR * броня)
+PROJECTILE_SPEED = 650
+PROJECTILE_RADIUS = 5
+CLICK_PICK_PADDING = 14  # насколько точно нужно кликнуть по врагу
+XP_SHARE_RANGE = 700
+
+# --- Герой ---
+HERO_RADIUS = 18
+HERO_HP_REGEN = 3.0
+HERO_MANA_REGEN = 4.0
+HERO_RESPAWN_BASE = 6.0
+HERO_RESPAWN_PER_LEVEL = 2.0
+HERO_MAX_LEVEL = 10
+XP_BASE_TO_LEVEL = 100
+XP_LEVEL_GROWTH = 1.3
+SPELL_POWER_PER_LEVEL = 0.1  # +10% к урону способностей за уровень
+
+# --- Крипы ---
+CREEP_AGGRO_RANGE = 280
+CREEP_LANE_SPREAD = 70
+CREEP_SPAWN_DISTANCE = 110
+CREEP_SPAWN_SPACING = 34
+MELEE_RADIUS = 13
+MELEE_HP = 240
+MELEE_DAMAGE = 16
+MELEE_SPEED = 105
+MELEE_RANGE = 6
+MELEE_INTERVAL = 1.0
+RANGED_RADIUS = 12
+RANGED_HP = 150
+RANGED_DAMAGE = 20
+RANGED_SPEED = 105
+RANGED_RANGE = 190
+RANGED_INTERVAL = 1.1
+CREEP_ARMOR = 1
+CREEP_XP = 28
+CREEP_SCORE = 10
+WAVE_FIRST_DELAY = 3.0
+WAVE_INTERVAL = 22.0
+WAVE_MELEE_COUNT = 3
+WAVE_RANGED_COUNT = 1
+
+# --- Башни и трон ---
+TOWER_RADIUS = 26
+TOWER_HP = 1400
+TOWER_DAMAGE = 58
+TOWER_RANGE = 380
+TOWER_INTERVAL = 1.1
+TOWER_ARMOR = 8
+TOWER_XP = 220
+TOWER_SCORE = 150
+ANCIENT_RADIUS = 48
+ANCIENT_HP = 3200
+ANCIENT_ARMOR = 10
+ANCIENT_SCORE = 500
+VICTORY_SCORE = 1000
+VICTORY_TIME_LIMIT = 900  # за каждую секунду быстрее лимита - 1 очко
+
+# --- Отрисовка юнитов ---
+UNIT_BAR_HEIGHT = 5
+UNIT_BAR_MIN_WIDTH = 34
+UNIT_BAR_OFFSET = 9
+OFFSCREEN_MARGIN = 120
+CLICK_MARKER_TIME = 0.5
+CLICK_MARKER_RADIUS = 16
+CLICK_MARKER_WIDTH = 3
+SHIELD_WIDTH = 3
+
+# --- Эффекты ---
+FLOAT_TEXT_TIME = 0.8
+FLOAT_TEXT_SPEED = 50
+FLOAT_TEXT_OFFSET = 12
+RING_TIME = 0.35
+RING_WIDTH = 4
+
+# --- Интерфейс (HUD) ---
+HUD_MARGIN = 16
+HP_BAR_SIZE = (260, 22)
+MANA_BAR_HEIGHT = 16
+XP_BAR_HEIGHT = 8
+BAR_GAP = 6
+ABILITY_ICON_SIZE = 64
+ABILITY_ICON_GAP = 12
+ANCIENT_BAR_SIZE = (230, 16)
+ANCIENT_BAR_GAP = 24
+ANCIENT_BAR_SHIFT = 110
+MINIMAP_SIZE = (300, 90)
+MINIMAP_BORDER = (200, 200, 210)
+MINIMAP_UNIT_SIZE = 3
+MINIMAP_BUILDING_SIZE = 7
+BUTTON_SIZE = (340, 56)
+BUTTON_GAP = 18
+BUTTON_BORDER_RADIUS = 10
+MENU_TITLE_Y = 150
+MENU_SUBTITLE_Y = 215
+MENU_BUTTONS_Y = 330
+
+# --- Звук ---
+SAMPLE_RATE = 22050
+
+# --- Золото и награды ---
+GOLD_START = 300
+GOLD_PER_SECOND = 1.6
+CREEP_GOLD = 38
+TOWER_GOLD = 200
+HERO_KILL_GOLD = 220
+HERO_KILL_GOLD_PER_LEVEL = 25
+HERO_KILL_XP = 120
+HERO_KILL_XP_PER_LEVEL = 30
+HERO_KILL_SCORE = 100
+KILL_CREDIT_WINDOW = 4.0  # сколько секунд после удара героя убийство засчитывается ему
+HEARING_RANGE = 1000  # звуки боя слышны только рядом с героем игрока
+
+# --- Предметы и магазин ---
+HERO_ITEM_SLOTS = 6
+FOUNTAIN_REGEN = 0.12  # доля здоровья и маны в секунду у своего трона
+SHOP_WIDTH = 760
+SHOP_ROW_HEIGHT = 46
+SHOP_TOP = 24
+SHOP_PADDING = 14
+ITEM_SLOT_SIZE = 40
+COLOR_PANEL = (28, 34, 46)
+COLOR_ROW = (40, 50, 70)
+COLOR_ROW_DISABLED = (34, 38, 46)
+COLOR_GOLD = (255, 214, 102)
+
+# --- Руны ---
+RUNE_FIRST_DELAY = 30.0
+RUNE_INTERVAL = 40.0
+RUNE_MAX_ON_MAP = 2
+RUNE_RADIUS = 14
+RUNE_HEAL_RATIO = 0.4
+RUNE_GOLD = 120
+RUNE_SPOTS = ((2000, 330), (2000, 870))
+COLOR_RUNE_HEAL = (90, 240, 140)
+COLOR_RUNE_GOLD = (255, 214, 102)
+
+# --- Герой-бот (противник) ---
+BOT_THINK_INTERVAL = 0.25
+BOT_AGGRO_RANGE = 420
+BOT_RETREAT_HP_RATIO = 0.3
+BOT_RETURN_HP_RATIO = 0.85
+BOT_FOLLOW_DISTANCE = 110
+BOT_TOWER_MARGIN = 30
+BOT_SAFE_CREEPS = 2  # столько своих крипов рядом нужно, чтобы идти под башню
+BOT_SUPPORT_RADIUS = 320
+BOT_BUY_ORDER = ("boots", "sword", "sword", "claymore", "plate", "ring", "bkb",
+                 "gloves", "treads", "cloak", "sword", "vampire")
+
+# --- Нейтралы: Рошан ---
+TEAM_COLOR[TEAM_NEUTRAL] = (160, 100, 210)
+TEAM_LIGHT_COLOR[TEAM_NEUTRAL] = (225, 200, 250)
+ROSHAN_POS = (2000, 1040)
+ROSHAN_RADIUS = 36
+ROSHAN_HP = 1800
+ROSHAN_DAMAGE = 55
+ROSHAN_ARMOR = 4
+ROSHAN_SPEED = 150
+ROSHAN_RANGE = 8
+ROSHAN_INTERVAL = 1.3
+ROSHAN_LEASH = 340
+ROSHAN_REGEN = 0.04  # доля здоровья в секунду, когда никто не дерётся с ним
+ROSHAN_FIRST_SPAWN = 60.0
+ROSHAN_RESPAWN = 240.0
+ROSHAN_GOLD = 250
+ROSHAN_XP = 300
+ROSHAN_SCORE = 200
+AEGIS_HP_RATIO = 0.5
+
+# --- Интерфейс способностей ---
+COLOR_LOCKED = (24, 26, 32)
+
+# --- Рост силы волн со временем ---
+WAVE_GROWTH_EVERY = 4  # каждые N волн добавляется ещё один ближний крип
+WAVE_GROWTH_MAX = 3
+CREEP_SCALE_PER_WAVE = 0.03
+
+# --- Частицы и тряска камеры ---
+PARTICLE_COUNT = 10
+PARTICLE_SPEED = 170
+PARTICLE_LIFE = 0.6
+PARTICLE_SIZE = 4
+PARTICLE_DAMPING = 3.0
+SHAKE_DECAY = 28.0
+SHAKE_TOWER = 9
+SHAKE_ANCIENT = 20
+SHAKE_HERO = 6
+SHAKE_ULTIMATE = 8
+
+# --- Настройки игрока и сложность ---
+VOLUME_STEPS = (0.0, 0.25, 0.5, 0.75, 1.0)
+DEFAULT_SETTINGS = {"music": 0.25, "sfx": 0.5, "difficulty": "normal", "fullscreen": False}
+DIFFICULTY_ORDER = ("easy", "normal", "hard")
+DIFFICULTIES = {
+    "easy": {"name": "Лёгкая", "bot_power": 0.8, "bot_gold": 0.8},
+    "normal": {"name": "Нормальная", "bot_power": 1.0, "bot_gold": 1.0},
+    "hard": {"name": "Тяжёлая", "bot_power": 1.25, "bot_gold": 1.3},
+}
+
+# --- Шрифт и общие значения v8 ---
+FONT_SIZE_TINY = 18
+MAGIC_RESIST_BASE = 0.25
+DOT_NUMBER_STEP = 12  # урон по времени показывается числом, когда накопится столько
+COLOR_DAMAGE_MAGIC = (130, 205, 255)
+COLOR_DAMAGE_PURE = (255, 210, 120)
+COLOR_CRIT = (255, 120, 60)
+
+# --- Статусы: цвета значков над юнитом ---
+STATUS_COLORS = {
+    "stun": (255, 230, 80), "slow": (90, 170, 255), "root": (110, 200, 90),
+    "silence": (190, 110, 255), "disarm": (170, 170, 170), "taunt": (255, 90, 90),
+    "burn": (255, 140, 50), "cyclone": (220, 220, 255), "immune": (255, 215, 120),
+    "invuln": (255, 255, 255), "channel": (120, 255, 255), "haste": (150, 255, 150),
+}
+STATUS_ICON_SIZE = 6
+STATUS_ICON_GAP = 2
+CYCLONE_LIFT = 24
+INVISIBLE_ALPHA = 90
+
+# --- Сферы Инвокера ---
+ORB_COLORS = {"Q": (80, 170, 255), "W": (200, 90, 255), "E": (255, 150, 60)}
+ORB_MAX = 3
+ORB_RADIUS = 5
+ORB_ORBIT = 14
+ORB_SPIN = 3.0
+ORB_QUAS_REGEN = 1.5
+ORB_WEX_SPEED = 12
+ORB_WEX_ATTACK_SPEED = 0.08
+ORB_EXORT_DAMAGE = 7
+
+# --- Визуальные эффекты способностей ---
+ZONE_ALPHA = 70
+WARNING_ALPHA = 45
+PILLAR_WIDTH = 60
+BEAM_SEGMENTS = 9
+BEAM_JITTER = 16
+FLASH_TIME = 0.35
+FLASH_ALPHA = 170
+TRAIL_SPEED = 30
+
+# --- Призванные существа ---
+SUMMON_FOLLOW_DISTANCE = 120
+SUMMON_AGGRO = 380
+
+# --- Выкуп ---
+BUYBACK_BASE = 300
+BUYBACK_PER_LEVEL = 40
+
+# --- Нейтральные лагеря ---
+CAMP_POSITIONS = ((1150, 230), (1150, 970), (2850, 230), (2850, 970))
+CAMP_SIZE = 3
+CAMP_FIRST_DELAY = 20.0
+CAMP_RESPAWN = 70.0
+CAMP_SPREAD = 36
+NEUTRAL_RADIUS = 15
+NEUTRAL_HP = 420
+NEUTRAL_DAMAGE = 26
+NEUTRAL_ARMOR = 2
+NEUTRAL_SPEED = 115
+NEUTRAL_RANGE = 6
+NEUTRAL_INTERVAL = 1.1
+NEUTRAL_LEASH = 300
+NEUTRAL_XP = 45
+NEUTRAL_GOLD = 50
+NEUTRAL_SCORE = 15
+
+# --- Выбор героя и интерфейс v8 ---
+HERO_CARD_SIZE = (168, 500)
+HERO_CARD_GAP = 10
+HERO_CARD_TOP = 150
+CONTROLS_LINE_HEIGHT = 34
+TOOLTIP_WIDTH = 340
+TOOLTIP_PADDING = 8
+ITEM_TIER_COLORS = {1: (220, 220, 230), 2: (110, 200, 255), 3: (255, 214, 102)}
+
+# --- Местность (модели и текстуры) ---
+MAP_SEED = 11
+TREE_COUNT = 560
+TREE_SPACING = 46
+TREE_LANE_CLEARANCE = 30
+TREE_BORDER_BAND = 70
+CAMP_RADIUS = 78
+ROSHAN_PIT_RADIUS = 84
+RUNE_SPOT_RADIUS = 30
+RIVER_RIPPLES = 36
+RIPPLE_SPEED = 26
+GRASS = (52, 100, 60)
+DIRT = (132, 102, 70)
+WATER_CENTER = (96, 170, 222)
+WATER_EDGE = (42, 96, 156)
+MUD = (104, 86, 62)
+PROP_SORT_MARGIN = 120
+
+# --- Продажа предметов и смена героя ботом ---
+SELL_RATIO = 0.5
+NOTICE_TIME = 5.0
